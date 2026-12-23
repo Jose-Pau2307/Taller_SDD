@@ -1,8 +1,8 @@
-# Tareas · HU-01
+# Tareas · HU-02
 
-- [x] T-01 · Crear la clase `Reserva`.
-- [x] T-02 · Escribir las pruebas de CA-01 a CA-05 en `ReservarTest.java`.
-- [x] T-03 · Implementar `reservar` validando CA-02 y CA-03.
-- [x] T-04 · Agregar la validación de laboratorio ocupado (CA-04).
-- [x] T-05 · Agregar el límite de reservas por estudiante (CA-05).
-- [x] T-06 · Registrar la reserva con número único (CA-01).
+- [x] T-07 · Crear la clase `Cancelar`.
+- [ ] T-08 · Escribir las pruebas de CA-06 a CA-09 en CancelarTest.java.
+- [ ] T-09 · Implementar cancelar validando reserva inexistente (CA-09).
+- [ ] T-10 · Agregar la validación de propietario de la reserva (CA-08).
+- [ ] T-11 · Agregar la validación de anticipación mínima de 1 hora (CA-07).
+- [ ] T-12 · Eliminar la reserva para liberar el laboratorio y descontar el límite (CA-06).
