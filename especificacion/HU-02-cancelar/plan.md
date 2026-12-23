@@ -1,13 +1,13 @@
-# Plan técnico · HU-01
+# Plan técnico · HU-02
 
 ## Decisiones
 
-- Clase `Reserva` (objeto simple): número, estudiante, laboratorio, inicio y fin.
-- Clase `ServicioReservas` con el método `public Reserva reservar(String estudiante, String laboratorio, LocalDateTime inicio, int horas)`.
-- Las reservas se guardan en una lista en memoria (no hay base de datos en esta versión).
-- Datos inválidos (CA-02, CA-03) lanzan `IllegalArgumentException`; conflictos con el estado del sistema (CA-04, CA-05) lanzan `IllegalStateException`.
-- Constantes `HORA_APERTURA`, `HORA_CIERRE` y `MAX_RESERVAS_POR_ESTUDIANTE` para no repetir números en el código.
+- Método en ServicioReservas: public void cancelar(int idReserva, String estudiante, LocalDateTime ahora).
+- La cancelación trabaja sobre la lista en memoria de reservas activas (sin base de datos en esta versión).
+- Datos inválidos (CA-09, reserva inexistente) lanzan IllegalArgumentException; conflictos con el estado o reglas de cancelación (CA-07, cancelación tardía; CA-08, reserva de otro estudiante) lanzan IllegalStateException.
+- Constante MIN_HORAS_ANTICIPACION_CANCELACION = 1 (o reutilizar la regla de anticipación mínima) para no repetir números mágicos.
+- Al cancelar con éxito (CA-06), se elimina/retira la reserva de la lista activa para liberar el laboratorio y descontar el límite del estudiante.
 
 ## Pruebas
 
-- Archivo `src/test/java/reservas/ReservarTest.java`, una prueba por criterio (CA-03 tiene dos: antes de las 07:00 y después de las 21:00).
+- Archivo `src/test/java/reservas/CancelarTest.java`, al menos una prueba por criterio (CA-06 a CA-09) usando fechas fijas y // Verifica: CA-xx[cite: 28, 30].
