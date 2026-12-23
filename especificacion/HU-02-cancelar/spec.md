@@ -1,6 +1,6 @@
 # HU-02 · Cancelar la reserva de un laboratorio
 
-**Como** estudiante **quiero** cancelar mi reserva un laboratorio *para* liberar el espacio si ya no lo necesito.
+**Como** estudiante **quiero** cancelar mi reserva un laboratorio **para** liberar el espacio si ya no lo necesito.
 
 ## Criterios de aceptación
 
