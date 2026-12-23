@@ -19,12 +19,13 @@ public class ServicioReservas {
     private final List<Reserva> reservas = new ArrayList<>();
     private int siguienteId = 1;
 
-    /** HU-01 · Reservar un laboratorio (CA-01 a CA-05). */
+    /** HU-01: Reservar un laboratorio (CA-01 a CA-05). */
     public Reserva reservar(String estudiante, String laboratorio, LocalDateTime inicio, int horas) {
         // CA-02: la reserva dura 1 o 2 horas
         if (horas < 1 || horas > 2) {
             throw new IllegalArgumentException("La reserva debe durar 1 o 2 horas");
         }
+
         LocalDateTime fin = inicio.plusHours(horas);
 
         // CA-03: dentro del horario de atención, en horas exactas
@@ -83,12 +84,24 @@ public class ServicioReservas {
         return true;
     }
 
-    /** HU-02 · Cancelar la reserva de un laboratorio (CA-06 a CA-09). */
+    /** HU-02: Cancelar la reserva de un laboratorio (CA-06 a CA-09). */
     public void cancelar(int idReserva, String estudiante, LocalDateTime ahora) {
         // CA-09: reserva inexistente (o ya cancelada)
         Reserva reserva = buscar(idReserva);
         if (reserva == null) {
-            throw new IllegalArgumentException("La reserva no existe.");
+            throw new IllegalArgumentException("La reserva no existe");
         }
 
         // CA-08: solo quien hizo la reserva
+        if (!reserva.getEstudiante().equals(estudiante)) {
+            throw new IllegalStateException("Solo quien hizo la reserva puede cancelarla");
+        }
+
+        // CA-06 y CA-07: cancelar con al menos 1 hora de anticipación
+        if (ahora.plusHours(MIN_HORAS_ANTICIPACION_CANCELACION).isAfter(reserva.getInicio())) {
+            throw new IllegalStateException("La reserva debe cancelarse con al menos " + MIN_HORAS_ANTICIPACION_CANCELACION + " hora de anticipación");
+        }
+
+        reservas.remove(reserva);
+    }
+}
