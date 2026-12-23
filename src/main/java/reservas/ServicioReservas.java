@@ -14,6 +14,7 @@ public class ServicioReservas {
     public static final int HORA_APERTURA = 7;
     public static final int HORA_CIERRE = 21;
     public static final int MAX_RESERVAS_POR_ESTUDIANTE = 2;
+    public static final int MIN_HORAS_ANTICIPACION_CANCELACION = 1;
 
     private final List<Reserva> reservas = new ArrayList<>();
     private int siguienteId = 1;
@@ -82,13 +83,12 @@ public class ServicioReservas {
         return true;
     }
 
-    /** HU-02 · Cancelar una reserva existente por su número. */
-    public Reserva cancelar(int idReserva) {
+    /** HU-02 · Cancelar la reserva de un laboratorio (CA-06 a CA-09). */
+    public void cancelar(int idReserva, String estudiante, LocalDateTime ahora) {
+        // CA-09: reserva inexistente (o ya cancelada)
         Reserva reserva = buscar(idReserva);
         if (reserva == null) {
-            throw new IllegalArgumentException("No existe una reserva con el id " + idReserva);
+            throw new IllegalArgumentException("La reserva no existe.");
         }
-        reservas.remove(reserva);
-        return reserva;
-    }
-}
+
+        // CA-08: solo quien hizo la reserva
